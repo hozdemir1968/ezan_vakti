@@ -4,8 +4,6 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import java.time.LocalDate
-import java.time.LocalDateTime
-import java.time.OffsetDateTime
 import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
 
@@ -16,30 +14,6 @@ fun String.toDate(pattern: String = "yyyy-MM-dd"): Date? {
     } catch (e: Exception) {
         null
     }
-}
-
-fun String.toShortDate(): String? {
-    try {
-        val shortDateFormat = DateTimeFormatter.ofPattern("yyyy-MM-dd")
-        val dateTime = OffsetDateTime.parse(this)
-        return dateTime.format(shortDateFormat)
-    } catch (e: Exception) {
-        return ""
-    }
-}
-
-// String to datetime
-fun String.toDateTime(pattern: String="yyy-MM-dd HH:mm:ss"): Date? {
-    return try {
-        SimpleDateFormat(pattern, Locale.getDefault()).parse(this)
-    } catch (e: Exception) {
-        null
-    }
-}
-
-// Date to string
-fun Date.formatTo(pattern: String): String {
-    return SimpleDateFormat(pattern, Locale.getDefault()).format(this)
 }
 
 // String to formated datetime
@@ -74,25 +48,6 @@ fun String.formatTime(
 // Bugünün tarihini al
 fun getTodayDate(): String {
     return SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(Date())
-}
-
-// Tarih bugün mü kontrol et
-fun String.isToday(): Boolean {
-    return this == getTodayDate()
-}
-
-// Tarih bugünden sonra mı kontrol et
-fun String.isAfterToday(): Boolean {
-    val today = getTodayDate().toDate("yyyy-MM-dd")
-    val thisDate = this.toDate("yyyy-MM-dd")
-    return thisDate?.after(today) ?: false
-}
-
-// Tarih bugünden önce mi kontrol et
-fun String.isBeforeToday(): Boolean {
-    val today = getTodayDate().toDate("yyyy-MM-dd")
-    val thisDate = this.toDate("yyyy-MM-dd")
-    return thisDate?.before(today) ?: false
 }
 
 // Bugünden kaç gün sonra (pozitif) veya önce (negatif)

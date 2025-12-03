@@ -1,7 +1,7 @@
 package com.hozdemir1968.ezanvakti.data.db
 
-import com.hozdemir1968.ezanvakti.data.dataclass.DailyEntity
-import com.hozdemir1968.ezanvakti.data.dataclass.PrayerTimeEntity
+import com.hozdemir1968.ezanvakti.data.model_entity.DailyEntity
+import com.hozdemir1968.ezanvakti.data.model_entity.PrayerTimeEntity
 import com.hozdemir1968.ezanvakti.data.model.Daily
 import com.hozdemir1968.ezanvakti.data.model.PrayerTime
 

@@ -22,10 +22,8 @@ class PrayerTimeViewModel(
     // States for countries
     private val _countries = MutableStateFlow<List<Country>>(emptyList())
     val countries: StateFlow<List<Country>> = _countries.asStateFlow()
-
     private val _selectedCountry = MutableStateFlow<Country?>(null)
     val selectedCountry: StateFlow<Country?> = _selectedCountry.asStateFlow()
-
     // States for cities
     private val _cities = MutableStateFlow<List<City>>(emptyList())
     val cities: StateFlow<List<City>> = _cities.asStateFlow()
@@ -70,6 +68,8 @@ class PrayerTimeViewModel(
                         name = townInfo.townName,
                         cityId = townInfo.cityId
                     )
+                }else {
+                    loadCountries()
                 }
             }
         }
@@ -217,15 +217,6 @@ class PrayerTimeViewModel(
                 }
             }
             _isLoading.value = false
-        }
-    }
-
-    fun clearCache() {
-        viewModelScope.launch {
-            val townId = _selectedTown.value?.id
-            if (townId != null) {
-                repository.clearCache(townId)
-            }
         }
     }
     

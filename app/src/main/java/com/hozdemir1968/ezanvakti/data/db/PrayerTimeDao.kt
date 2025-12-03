@@ -4,8 +4,7 @@ import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
-import com.hozdemir1968.ezanvakti.data.dataclass.DailyEntity
-import com.hozdemir1968.ezanvakti.data.dataclass.PrayerTimeEntity
+import com.hozdemir1968.ezanvakti.data.model_entity.PrayerTimeEntity
 
 @Dao
 interface PrayerTimeDao {

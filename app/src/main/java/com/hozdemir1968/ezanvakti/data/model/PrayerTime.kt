@@ -1,7 +1,9 @@
 package com.hozdemir1968.ezanvakti.data.model
 
 import com.google.gson.annotations.SerializedName
+import com.hozdemir1968.ezanvakti.component.formatDate
 import com.hozdemir1968.ezanvakti.component.formatDateTime
+import com.hozdemir1968.ezanvakti.component.formatTime
 
 data class PrayerTime(
     @SerializedName("id")
@@ -48,24 +50,15 @@ data class PrayerTime(
     val townId: Int
 ) {
     // Namaz vakitlerini formatlı şekilde al
-    fun getFormattedFajr(): String = fajr.formatTime() ?: "--:--"
-    fun getFormattedSunrise(): String = sunrise.formatTime() ?: "--:--"
-    fun getFormattedDhuhr(): String = dhuhr.formatTime() ?: "--:--"
-    fun getFormattedAsr(): String = asr.formatTime() ?: "--:--"
-    fun getFormattedMaghrib(): String = maghrib.formatTime() ?: "--:--"
-    fun getFormattedIsha(): String = isha.formatTime() ?: "--:--"
+    fun getFormattedFajr(): String = fajr?.formatTime() ?: "--:--"
+    fun getFormattedSunrise(): String = sunrise?.formatTime() ?: "--:--"
+    fun getFormattedDhuhr(): String = dhuhr?.formatTime() ?: "--:--"
+    fun getFormattedAsr(): String = asr?.formatTime() ?: "--:--"
+    fun getFormattedMaghrib(): String = maghrib?.formatTime() ?: "--:--"
+    fun getFormattedIsha(): String = isha?.formatTime() ?: "--:--"
 
     // Tarihleri formatlı şekilde al
-    fun getFormattedGregorianDate(): String = gregorianDateLong.formatDate() ?: gregorianDateShort.formatDate() ?: "--"
+    fun getFormattedGregorianDate(): String = gregorianDateLong?.formatDate() ?: gregorianDateShort?.formatDate() ?: "--"
     fun getFormattedHijriDate(): String = hijriDateLong ?: hijriDateShort ?: "--"
 
-}
-
-// Extension functions
-private fun String?.formatTime(): String? {
-    return this?.formatDateTime("HH:mm:ss", "HH:mm")
-}
-
-private fun String?.formatDate(): String? {
-    return this?.formatDateTime("yyyy-MM-dd", "dd.MM.yyyy")
 }

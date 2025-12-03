@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -62,24 +63,24 @@ fun DrawerContent(
                     modifier = Modifier.padding(top = 4.dp)
                 )
             }
-            // Tema bilgisi
-            Text(
-                text = "🎨 $currentTheme",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(top = 4.dp)
-            )
         }
 
         Spacer(Modifier.height(16.dp))
 
         // Ana Menü Items
-        Text(
-            text = "MENÜ",
-            style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)
+        Row(
+            modifier = Modifier
+                .fillMaxWidth(),
+            horizontalArrangement = Arrangement.Center
         )
+        {
+            Text(
+                text = "MENÜ",
+                style = MaterialTheme.typography.headlineMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)
+            )
+        }
 
         // Bugünün Vakitleri
         NavigationDrawerItem(
@@ -113,17 +114,9 @@ fun DrawerContent(
             modifier = Modifier.padding(NavigationDrawerItemDefaults.ItemPadding)
         )
 
-        Divider(
+        HorizontalDivider(
             modifier = Modifier.padding(vertical = 8.dp, horizontal = 16.dp),
             thickness = 0.5.dp
-        )
-
-        // Ayarlar Başlığı
-        Text(
-            text = "AYARLAR",
-            style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)
         )
 
         // İlçe Değiştir
@@ -138,7 +131,10 @@ fun DrawerContent(
             modifier = Modifier.padding(NavigationDrawerItemDefaults.ItemPadding)
         )
 
-        Spacer(modifier = Modifier.height(8.dp))
+        HorizontalDivider(
+            modifier = Modifier.padding(vertical = 8.dp, horizontal = 16.dp),
+            thickness = 0.5.dp
+        )
 
         // Tema Ayarları Card
         Card(
@@ -287,8 +283,4 @@ sealed class DrawerMenu(val title: String, val icon: ImageVector, val route: Str
         isToggle = true // 👈 Bu bir toggle item
     )
 
-    companion object {
-        val mainItems = listOf(PrayerTime, PrayerTimes)
-        val actionItems=listOf(ChangeTown)
-    }
 }

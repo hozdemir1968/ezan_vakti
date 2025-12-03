@@ -1,4 +1,4 @@
-package com.hozdemir1968.ezanvakti.data.dataclass
+package com.hozdemir1968.ezanvakti.data.model_entity
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey

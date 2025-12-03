@@ -39,11 +39,6 @@ class PreferencesManager(private val context: Context) {
         }
     }
 
-    val selectedTownId: Flow<Int?> = context.dataStore.data
-        .map { preferences ->
-            preferences[SELECTED_TOWN_ID]
-        }
-
     val selectedTownInfo: Flow<TownInfo?> = context.dataStore.data
         .map { preferences ->
             val townId = preferences[SELECTED_TOWN_ID]
@@ -84,33 +79,6 @@ class PreferencesManager(private val context: Context) {
             preferences[USE_SYSTEM_THEME] = enabled
         }
     }
-
-    // Zaten mevcut, sadece kullanım için
-    suspend fun toggleDarkMode() {
-        context.dataStore.edit { preferences ->
-            val current = preferences[DARK_MODE] ?: false
-            preferences[DARK_MODE] = !current
-        }
-    }
-
-    suspend fun toggleSystemTheme() {
-        context.dataStore.edit { preferences ->
-            val current = preferences[USE_SYSTEM_THEME] ?: true
-            preferences[USE_SYSTEM_THEME] = !current
-        }
-    }
-
-    // Dark Mode durumunu okuma
-    val darkMode: Flow<Boolean> = context.dataStore.data
-        .map { preferences ->
-            preferences[DARK_MODE] ?: false
-        }
-
-    // System theme kullanımını okuma
-    val useSystemTheme: Flow<Boolean> = context.dataStore.data
-        .map { preferences ->
-            preferences[USE_SYSTEM_THEME] ?: true // Varsayılan: system theme kullan
-        }
 
     // Tema ayarlarını komple al
     val themeSettings: Flow<ThemeSettings> = context.dataStore.data

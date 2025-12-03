@@ -17,13 +17,16 @@ import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
@@ -33,6 +36,8 @@ import com.hozdemir1968.ezanvakti.data.model.Daily
 import com.hozdemir1968.ezanvakti.data.model.PrayerTime
 import com.hozdemir1968.ezanvakti.ui.component.LoadingComponent
 import com.hozdemir1968.ezanvakti.ui.viewmodel.PrayerTimeViewModel
+import kotlinx.coroutines.delay
+import java.time.LocalTime
 
 @Composable
 fun PrayerTimeScreen(
@@ -57,6 +62,15 @@ fun PrayerTimeScreen(
     )
     val todayDaily = daily ?: emptyDaily
 
+    var currentTime by remember { mutableStateOf(LocalTime.now()) }
+
+    LaunchedEffect(Unit) { // Unit key'i sayesinde bu sadece bir kere başlatılır
+        while (true) {
+            delay(10_000) // 10 saniye bekle (10000 milisaniye)
+            currentTime = LocalTime.now() // State'i güncelleyerek recomposition'ı tetikleriz
+        }
+    }
+
     Box(modifier = Modifier.fillMaxSize()) {
         if (isLoading) {
             LoadingComponent()
@@ -66,9 +80,7 @@ fun PrayerTimeScreen(
                     .fillMaxWidth()
                     .verticalScroll(rememberScrollState())
             ) {
-                TodayCard(
-                    prayerTime = todayPrayerTime
-                )
+                TodayCard(prayerTime = todayPrayerTime, currentTime= currentTime)
                 Spacer(modifier = Modifier.height(16.dp))
                 DailyCard(
                     daily = todayDaily
@@ -101,7 +113,8 @@ fun PrayerTimeScreen(
 
 @Composable
 fun TodayCard(
-    prayerTime: PrayerTime
+    prayerTime: PrayerTime,
+    currentTime: LocalTime
 ) {
     Card(
         modifier = Modifier
@@ -123,12 +136,38 @@ fun TodayCard(
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier.padding(bottom = 12.dp)
             )
-            PrayerTimeRow("İmsak", prayerTime.getFormattedFajr())
-            PrayerTimeRow("Güneş", prayerTime.getFormattedSunrise())
-            PrayerTimeRow("Öğle", prayerTime.getFormattedDhuhr())
-            PrayerTimeRow("İkindi", prayerTime.getFormattedAsr())
-            PrayerTimeRow("Akşam", prayerTime.getFormattedMaghrib())
-            PrayerTimeRow("Yatsı", prayerTime.getFormattedIsha())
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+            ) {
+                Text(
+                    text = "Vakit",
+                    fontWeight = FontWeight.Medium,
+                    style = MaterialTheme.typography.bodyLarge,
+                    modifier=Modifier.weight(1f)
+                )
+                Text(
+                    text = "Vakti",
+                    style = MaterialTheme.typography.bodyLarge,
+                    fontWeight = FontWeight.Medium,
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier=Modifier.weight(1f)
+                )
+                Text(
+                    text = "Kalan Süre",
+                    style = MaterialTheme.typography.bodyLarge,
+                    fontWeight = FontWeight.Medium,
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier=Modifier.weight(2f)
+                )
+            }
+            Spacer(modifier = Modifier.height(12.dp))
+            PrayerTimeRow("İmsak", prayerTime.getFormattedFajr(), currentTime)
+            PrayerTimeRow("Güneş", prayerTime.getFormattedSunrise(), currentTime)
+            PrayerTimeRow("Öğle", prayerTime.getFormattedDhuhr(), currentTime)
+            PrayerTimeRow("İkindi", prayerTime.getFormattedAsr(), currentTime)
+            PrayerTimeRow("Akşam", prayerTime.getFormattedMaghrib(), currentTime)
+            PrayerTimeRow("Yatsı", prayerTime.getFormattedIsha(), currentTime)
         }
     }
 }
@@ -140,12 +179,11 @@ fun DailyCard(
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 8.dp),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.secondaryContainer
-        )
+            .padding(8.dp)
     ) {
-        Column(modifier = Modifier.padding(16.dp)) {
+        Column(
+            modifier = Modifier.padding(16.dp)
+        ) {
             Row(
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -153,7 +191,7 @@ fun DailyCard(
                     text = "Günün Ayeti",
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onSecondaryContainer
+                    modifier = Modifier.padding(bottom = 10.dp)
                 )
             }
             Row(
@@ -163,7 +201,6 @@ fun DailyCard(
                     text = daily.verse ?: "",
                     style = MaterialTheme.typography.bodyMedium,
                     fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onSecondaryContainer
                 )
             }
             Spacer(modifier = Modifier.height(16.dp))
@@ -175,7 +212,6 @@ fun DailyCard(
                     text = daily.verseSource ?: "",
                     style = MaterialTheme.typography.bodyMedium,
                     fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onSecondaryContainer
                 )
             }
             Spacer(modifier = Modifier.height(16.dp))
@@ -186,7 +222,7 @@ fun DailyCard(
                     text = "Günün Hadisi",
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onSecondaryContainer
+                    modifier = Modifier.padding(bottom = 10.dp)
                 )
             }
             Row(
@@ -196,7 +232,6 @@ fun DailyCard(
                     text = daily.hadith ?: "",
                     style = MaterialTheme.typography.bodyMedium,
                     fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onSecondaryContainer
                 )
             }
             Spacer(modifier = Modifier.height(16.dp))
@@ -207,7 +242,6 @@ fun DailyCard(
                     text = daily.hadithSource ?: "",
                     style = MaterialTheme.typography.bodyMedium,
                     fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onSecondaryContainer
                 )
             }
             Spacer(modifier = Modifier.height(16.dp))
@@ -218,7 +252,7 @@ fun DailyCard(
                     text = "Günün Duası",
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onSecondaryContainer
+                    modifier = Modifier.padding(bottom = 10.dp)
                 )
             }
             Row(
@@ -228,7 +262,6 @@ fun DailyCard(
                     text = daily.pray ?: "",
                     style = MaterialTheme.typography.bodyMedium,
                     fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onSecondaryContainer
                 )
             }
             Spacer(modifier = Modifier.height(16.dp))
@@ -239,14 +272,12 @@ fun DailyCard(
                     text = daily.praySource ?: "",
                     style = MaterialTheme.typography.bodyMedium,
                     fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onSecondaryContainer
                 )
             }
             Spacer(modifier = Modifier.height(16.dp))
         }
     }
 }
-
 
 @Composable
 fun EmptyState(onRetry: () -> Unit) {

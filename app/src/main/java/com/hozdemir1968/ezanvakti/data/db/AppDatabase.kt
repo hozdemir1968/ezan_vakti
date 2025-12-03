@@ -4,8 +4,8 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
-import com.hozdemir1968.ezanvakti.data.dataclass.PrayerTimeEntity
-import com.hozdemir1968.ezanvakti.data.dataclass.DailyEntity
+import com.hozdemir1968.ezanvakti.data.model_entity.PrayerTimeEntity
+import com.hozdemir1968.ezanvakti.data.model_entity.DailyEntity
 
 @Database(
     entities = [PrayerTimeEntity::class, DailyEntity::class],
